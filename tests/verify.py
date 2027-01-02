@@ -99,10 +99,10 @@ def tables(tmp):
     def same(expected, actual):
         assert len(expected)==len(actual) and len(expected)>100
         assert all(math.isclose(x,y,rel_tol=2e-6,abs_tol=1e-8) for x,y in zip(expected,actual))
-    same(values(generate("tonex/FiveTrem/curves.py")), values((ROOT/"tonex/valve_tables.h").read_text()))
-    same(values(generate("tonex/Six/echo_curves.py")), values((ROOT/"zoom/valveecho_tables.h").read_text()))
-    contour = values(generate("tonex/Six/contour.py"))
-    same(contour, values((ROOT/"tonex/f6_trem.h").read_text())[:len(contour)])
+    same(values(generate("stack-six/FiveTrem/curves.py")), values((ROOT/"stack-six/valve_tables.h").read_text()))
+    same(values(generate("stack-six/Six/echo_curves.py")), values((ROOT/"zoom/valveecho_tables.h").read_text()))
+    contour = values(generate("stack-six/Six/contour.py"))
+    same(contour, values((ROOT/"stack-six/f6_trem.h").read_text())[:len(contour)])
     print("Tables   coefficients, oscillators, valve echo and contour")
 
 

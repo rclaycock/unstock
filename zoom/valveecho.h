@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
  * Valve Echo for the MS-50G+, from the Stack 6 source at src/dsp/valve_echo.inc.
  * The curve data in valveecho_tables.h is the unmodified echo_tables.h from
- * that directory. Regenerate with ../tonex/Six/echo_curves.py.
+ * that directory. Regenerate with ../stack-six/Six/echo_curves.py.
  * Time Rpt Mix Age Wow Width Preamp Record Level. Time = 40 + 10*dial ms.
  * Full rate stereo lines, double-rate input and record valve curves.
  */

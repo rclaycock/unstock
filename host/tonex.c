@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #define STACK_SIM
-#include "../tonex/valve_tables.h"
-#include "../tonex/f6_trem.h"
+#include "../stack-six/valve_tables.h"
+#include "../stack-six/f6_trem.h"
 #include <stdbool.h>
 
 bool tonex_block(float *l,float *r,unsigned mode){

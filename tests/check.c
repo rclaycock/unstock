@@ -13,10 +13,10 @@
 #include "../pocketstack-pro/address.h"
 #include "../pocketstack-pro/mixer.h"
 #include "../pocketstack/tuner523.h"
-#include "../tonex/half32.h"
+#include "../stack-six/half32.h"
 #define STACK_SIM
-#include "../tonex/valve_tables.h"
-#include "../tonex/f6_trem.h"
+#include "../stack-six/valve_tables.h"
+#include "../stack-six/f6_trem.h"
 #define STACK_FS 48000
 #include "../core/stack_core.h"
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-#include "../spark-mini/mini.h"
+#include "../stack-mini/mini.h"
 #include <stdbool.h>
 
 void pocket_brown(float *x);
