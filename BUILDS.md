@@ -1,4 +1,4 @@
-# How the builds fit together
+# How the Unstock builds fit together
 
 The useful comparison started with three blocks. With delay, spring and tremolo all on, you can hear what each one is doing by keeping the settings still and moving the blocks.
 
@@ -11,6 +11,8 @@ The useful comparison started with three blocks. With delay, spring and tremolo 
 The [listening room](compare.py) isolates the last two positions by leaving out the delay. It makes the change easiest to hear on a short chord with space after it.
 
 ## From the first port to the stereo rigs
+
+The builds took their original names from [Boyd Timothy’s Flick](https://github.com/joulupukki/Flick), the project that got me started. I’ve kept those names here so you can match the notes to the source files and pedal displays.
 
 **F01 and Flick HT.** The first pair used the same [filter design](core/) on two very different clocks. The Pocket Master experiment ran a mono block of 64 samples at 48 kHz. The Zoom version ran 16 samples per channel at 44.1 kHz. F01 was exercised under ARM emulation. The early Zoom comparison ran a desktop build of the callback. Those tests predate the later physical installations.
 

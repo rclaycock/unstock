@@ -32,4 +32,4 @@ Rupert Laycock, 27 December 2026. Development and testing with OpenAI Codex. The
 
 Unless a file carries a different notice, the new code is available under the [GNU General Public License version 3 or later](LICENSE). [The PocketFlick tuner](pocketflick/tuner523.h) is GPL-3.0-only. Use GPL version 3 for the test executable that combines the tuner with the other GPL components. Existing notices and permissive licences remain in force. The code comes without warranty.
 
-Flick Projects is independent of the original Flick pedal, OpenRig and the manufacturers. Device names identify the hardware used or investigated. No endorsement is implied.
+Unstock is independent of the original Flick pedal, OpenRig and the manufacturers. Device names identify the hardware used or investigated. No endorsement is implied.

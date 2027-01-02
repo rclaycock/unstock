@@ -1,4 +1,6 @@
-# Flick Projects
+# Unstock
+
+Open-source guitar effects, firmware components and editor tools for the gear you already own.
 
 I wanted to hear what would happen if I moved a harmonic tremolo from one side of a spring reverb to the other. That turned into a series of builds for the pedals and amps I use.
 
@@ -6,15 +8,15 @@ Try playing a chord and stopping it dead. Put Brown ’61 before Flick 63 and th
 
 You can try that here with your own guitar recording. The little listening room lets you switch between A, B and the dry take at the same point in the phrase.
 
-This is an independent project by Rupert Laycock in Melbourne. It started with [Boyd Timothy’s Flick](https://github.com/joulupukki/Flick). [OpenRig](https://github.com/askitcommv-bit/openrig-tonex-one) made the early work on the full-size TONEX Pedal possible. There’s a longer list of [people and projects to thank](CREDITS.md).
+Unstock is an independent project by Rupert Laycock in Melbourne. It started with [Boyd Timothy’s Flick](https://github.com/joulupukki/Flick). [OpenRig](https://github.com/askitcommv-bit/openrig-tonex-one) made the early work on the full-size TONEX Pedal possible. There’s a longer list of [people and projects to thank](CREDITS.md).
 
 ## Have a listen
 
 Use a recent Clang with half-precision float support, Make and Python 3.10 or later. The examples use the Python standard library. No pedal, plug-in, login or amp library is needed.
 
 ```sh
-git clone https://github.com/rclaycock/flick-projects.git
-cd flick-projects
+git clone https://github.com/rclaycock/unstock.git
+cd unstock
 make test
 python3 compare.py guitar.wav comparison.html
 ```
@@ -41,7 +43,7 @@ python3 listen.py brown61 guitar-48000.wav brown.wav
 
 | Project | What you can use here | Where the device work got to |
 | --- | --- | --- |
-| [Flick core](core/) | Harmonic tremolo and filter generator | Shared C port at 44.1 and 48 kHz |
+| [Harmonic tremolo](core/) | Harmonic tremolo and filter generator | Shared C port at 44.1 and 48 kHz |
 | [TONEX Pedal](tonex/) | Six stereo tremolos, Faust graphs, valve curves and output conversion | 60032 installed on a full-size IK129. USB audio tested |
 | [Zoom MS-50G+](zoom/) | Nine stereo effects and Valve Echo → Flick 63 → Brown 61 | Saved chain read back on 1.40 |
 | [PocketFlick](pocketflick/) | Brown ’61, delay, plate and a monophonic tuner | 05.22.1 installed on a Pocket Master. Tuner checked over USB |

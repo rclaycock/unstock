@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Render a local PCM WAV through a Flick effect. No audio device or network."""
+"""Render a local PCM WAV through one of the effects in Unstock. No audio device or network."""
 import argparse
 from array import array
 import math

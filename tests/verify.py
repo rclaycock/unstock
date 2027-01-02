@@ -123,6 +123,8 @@ if __name__ == "__main__":
                 f.writeframes(b"\x00\x10"+bytes(1024))
             page(src,output)
             text = output.read_text()
+            assert "<title>Unstock | Listening room</title>" in text
+            assert "<header><span>Unstock " in text
             assert "__SETS__" not in text and "__RATE__" not in text and "__OPTIONS__" not in text
             assert "/*audio*/{}" not in text and text.count('"wav":') == (7 if rate==44100 else 5)
             assert str(src) not in text and "https://" not in text

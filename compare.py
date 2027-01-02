@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Make a self-contained comparison page from your own short WAV take."""
+"""Make a self-contained Unstock listening room from your own short WAV take."""
 import argparse
 from array import array
 import base64
