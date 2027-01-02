@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
- * Brown 61. Adapted from TONEX Flick 6, src/dsp/valve_trem.inc and
+ * Brown 61. Adapted from TONEX Stack 6, src/dsp/valve_trem.inc and
  * levels6.inc, for the MS-50G+ 44.1 kHz stereo bus.
  * Rate Depth Level Shape Bias Bands Drive Width L/R. Fully wet on each
  * selected side. The dry side stays at unity independently of Level. */
@@ -107,7 +107,7 @@ static void render(State *restrict s,float *history,float *restrict bus,float fa
     BrownWave wave={4.f*recip(t*t+(1.f-t*t)*(264.6f*step)),.5f*(1.f-t),
         br_clamp(2.f*shape-1.f,0.f,1.f),br_clamp(2.f*bias-1.f,0.f,1.f),
         .46f*(bias<.5f?bias:.5f),depth,br_grid_rest+depth*(.5f-br_grid_rest)};
-    /* Match Flick Trem Level 34 at Brown Level 50 on the guitar reference. */
+    /* Match Stack Trem Level 34 at Brown Level 50 on the guitar reference. */
     float level=.74f*p[2]*br_level(depth,bias,shape);
     float trim=(2.f*level*1.97f*recip(drive))*(1.f+.22f*depth*(1.f-wave.edge));
     (void)history;(void)old_first;

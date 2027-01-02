@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Sine, Brown and Black. All filters keep running through a voice morph.
-declare name "Flick Tremolo";
+declare name "Stack Tremolo";
 t=library("time.lib");
 c=library("classic.lib");
 biq(a,b,c2,d,e,x)=stage ~ _ with {

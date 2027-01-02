@@ -14,18 +14,18 @@ from listen import render, samples
 
 PAIRS = {
     44100: [
-        ("Spark MINI · Effect order", "brown-first", "spring-first", "Brown then spring",
+        ("Stack Mini · Effect order", "brown-first", "spring-first", "Brown then spring",
          "Spring then Brown", "3.5 Hz · Depth 55",
          "Mute the strings and switch during the decay. In B the tremolo moves the whole reverb tail."),
-        ("Zoom · Harmonic tremolo", "harm42", "ht", "Harm 42", "Flick HT", "3.49 Hz · Depth 55",
-         "Listen for the middle of the chord. Harm 42 keeps the dry signal and adds a moving difference. Flick HT recombines the filtered bands."),
-        ("Zoom · Echo", "tape", "valve", "FlickTape+", "Valve Echo", "347 / 390 ms",
+        ("Zoom · Harmonic tremolo", "harm42", "ht", "Harm 42", "Stack HT", "3.49 Hz · Depth 55",
+         "Listen for the middle of the chord. Harm 42 keeps the dry signal and adds a moving difference. Stack HT recombines the filtered bands."),
+        ("Zoom · Echo", "tape", "valve", "StackTape+", "Valve Echo", "347 / 390 ms",
          "Compare the colour on the first pick attack, then let the repeats fade. These use different starting settings."),
     ],
     48000: [
-        ("TONEX · Vintage tremolo", "brown61", "black63", "Brown ’61", "Black ’63", "Width 65",
+        ("Stack 6 · Vintage tremolo", "brown61", "black63", "Brown ’61", "Black ’63", "Width 65",
          "Compare the opposing bands in Brown with the optical movement in Black."),
-        ("TONEX · Harmonic tremolo", "original", "harmonic", "HT Original", "Flick harmonic", "Depth 55",
+        ("Stack 6 · Harmonic tremolo", "original", "harmonic", "HT Original", "Stack harmonic", "Depth 55",
          "Try a sustained chord and listen to the middle strings as the bass recedes."),
     ],
 }

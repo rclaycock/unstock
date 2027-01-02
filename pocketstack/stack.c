@@ -4,7 +4,7 @@
  * The dry path stays at the chosen sample rate. All histories are private to the currently
  * selected algorithm. No heap, SDRAM allocator, scheduler or NAM page edits.
  */
-#include "flick.h"
+#include "stack.h"
 #define HOT __attribute__((noinline))
 static inline float clamp(float x,float lo,float hi){
  return !(x>=lo)?lo:x>hi?hi:x;

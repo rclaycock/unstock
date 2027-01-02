@@ -2,10 +2,10 @@
 CC = clang
 CFLAGS = -O2 -std=c11 -ffp-contract=off -Wall -Wextra -Wno-unused-function -Wno-unused-parameter
 CPPFLAGS = -Icore -Izoom -D__fp16=_Float16
-PROGRAM = build/flick
+PROGRAM = build/stack
 ZOOM = valve spring63 brown tapeplus verb trem ht spring42 harm42
 HEADERS = $(wildcard */*.h) $(wildcard */*.inc)
-SOURCES = host/render.c host/tonex.c host/pocket.c host/spark.c pocketflick/flick.c spark-mini/f63.c spark-mini/flick_delay.c
+SOURCES = host/render.c host/tonex.c host/pocket.c host/spark.c pocketstack/stack.c spark-mini/f63.c spark-mini/stack_delay.c
 OBJECTS = $(addprefix build/,$(addsuffix .o,$(ZOOM)))
 
 .PHONY: all test

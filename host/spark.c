@@ -7,7 +7,7 @@ void spring_mono(float *x){
     static float history[4096];
     static bool fresh=true;
     const float p[]={35,80,50,50,50,50};
-    mini_flick63(history,x,p,fresh);
+    mini_stack63(history,x,p,fresh);
     fresh=false;
 }
 bool spark_echo(float *x, unsigned id){

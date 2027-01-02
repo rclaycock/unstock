@@ -7,7 +7,7 @@ static inline unsigned drive_count44(unsigned id){
 }
 enum { BOOST=1, AMP=2, DELAY=4, REVERB=8, TREM=16 };
 /* Active selection IDs match r51. Refuse unsupported presets at the boundary. */
-enum { STUDIO_DELAY=0, TAPE_ECHO=1, TAPE=2, PLUS=3, FLICK_DELAY=4, VALVE_ECHO=5, MULTI_HEAD_DELAY };
+enum { STUDIO_DELAY=0, TAPE_ECHO=1, TAPE=2, PLUS=3, STACK_DELAY=4, VALVE_ECHO=5, MULTI_HEAD_DELAY };
 enum { NATIVE_ROOM=0, NATIVE_SPRING=1, TANK=2, CLASSIC=3, WASH=4, STUDIO_SPRING=5, ROOM=6, PLATE=7, AMBIENT=8 };
 enum { ORIGINAL, HARMONIC, SMOOTH, OPTO, FOUR_STAGE_PHASE, PHOTO_PHASE, BROWN61, HARM_LITE, TUBE_VIB, WIDE_CHORUS };
 /* High Cut 0 bypasses the stage, 1..17 select 4..12 kHz in 500 Hz steps. */

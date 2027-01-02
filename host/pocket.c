@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-#include "../pocketflick/flick.h"
-#include "../pocketflick/brown.h"
+#include "../pocketstack/stack.h"
+#include "../pocketstack/brown.h"
 #include <stdbool.h>
 
 void pocket_brown(float *x){

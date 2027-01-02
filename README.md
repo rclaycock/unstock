@@ -4,7 +4,7 @@ Open-source guitar effects, firmware components and editor tools for the gear yo
 
 I wanted to hear what would happen if I moved a harmonic tremolo from one side of a spring reverb to the other. That turned into a series of builds for the pedals and amps I use.
 
-Try playing a chord and stopping it dead. Put Brown ’61 before Flick 63 and the last bit of sound rings out through the spring. Swap them over and you can hear the tremolo working on the tail, long after you’ve muted the strings.
+Try playing a chord and stopping it dead. Put Brown ’61 before Stack 63 and the spring reverb rings out naturally. Swap them over and you can hear the tremolo working on the tail, long after you’ve muted the strings.
 
 You can try that here with your own guitar recording. The little listening room lets you switch between A, B and the dry take at the same point in the phrase.
 
@@ -25,8 +25,8 @@ Replace `guitar.wav` with your own mono or stereo PCM WAV. Open `comparison.html
 
 | Input | Comparisons |
 | --- | --- |
-| 44.1 kHz | Brown ’61 either side of Flick 63, Harm 42 against Flick HT, FlickTape+ against Valve Echo |
-| 48 kHz | Brown ’61 against Black ’63, HT Original against Flick harmonic |
+| 44.1 kHz | Brown ’61 either side of Stack 63, Harm 42 against Stack HT, StackTape+ against Valve Echo |
+| 48 kHz | Brown ’61 against Black ’63, HT Original against Stack harmonic |
 
 The page takes six seconds, adds two seconds for decay and embeds your audio locally. Use `--start 12` to start twelve seconds into a recording. Leave matching on for the first listen, then turn it off to hear the level differences. Keep generated pages private if you want the audio to stay private.
 
@@ -37,21 +37,21 @@ python3 listen.py zoom-trio guitar-44100.wav trio.wav --tail 4
 python3 listen.py brown61 guitar-48000.wav brown.wav
 ```
 
-## The projects
+## The Stack builds
 
-[How the builds fit together](BUILDS.md) follows the first port through the stereo rigs, the move back to mono on PocketFlick and the phone experiments.
+[The build notes](BUILDS.md) follow the first tremolo port through to the stereo rigs, the move back to mono on PocketStack and the iPhone experiments.
 
 | Project | What you can use here | Where the device work got to |
 | --- | --- | --- |
 | [Harmonic tremolo](core/) | Harmonic tremolo and filter generator | Shared C port at 44.1 and 48 kHz |
-| [TONEX Pedal](tonex/) | Six stereo tremolos, Faust graphs, valve curves and output conversion | 60032 installed on a full-size IK129. USB audio tested |
-| [Zoom MS-50G+](zoom/) | Nine stereo effects and Valve Echo → Flick 63 → Brown 61 | Saved chain read back on 1.40 |
-| [PocketFlick](pocketflick/) | Brown ’61, delay, plate and a monophonic tuner | 05.22.1 installed on a Pocket Master. Tuner checked over USB |
-| [Spark MINI G2](spark-mini/) | Mono Flick 63, three delays and the effect order comparison | PFM1 played on one MINI G2 |
-| [PocketFlick Pro](pocketflick-pro/) | Stereo mixer, lookahead limiter and address mapping | LEKATO ME-05 experiment, offline only |
-| [Flick Portable](portable/) | Streaming sample rate conversion and loopback test | iOS simulator and desktop tests |
+| [Stack 6](tonex/) · TONEX Pedal | Six stereo tremolos, Faust graphs, valve curves and output conversion | 60032 installed on a full-size IK129. USB audio tested |
+| [Zoom MS-50G+](zoom/) | Nine stereo effects and Valve Echo → Stack 63 → Brown 61 | Saved chain read back on 1.40 |
+| [PocketStack](pocketstack/) · Pocket Master | Brown ’61, delay, plate and a monophonic tuner | 05.22.1 installed. Tuner checked over USB |
+| [Stack Mini](spark-mini/) · Spark MINI G2 | Mono Stack 63, three delays and the effect order comparison | PFM1 played on one MINI G2 |
+| [PocketStack Pro](pocketstack-pro/) · LEKATO ME-05 | Stereo mixer, lookahead limiter and address mapping | Offline experiment only |
+| [Stack Portable](portable/) · iPhone | Streaming sample rate conversion and loopback test | iOS simulator and desktop tests |
 | [Parametric amps](parametric/) | Six-point gain interpolation with synthetic data | Taken from the 60032 model controls |
-| [Editor components](editors/) | Swift metering, dial handling and validation | Isolated checks from the Mac and iPhone editors |
+| [Stack Editor](editors/) | Swift metering, dial handling and validation | Isolated checks from the Mac and iPhone editors |
 
 ## What’s in this release
 

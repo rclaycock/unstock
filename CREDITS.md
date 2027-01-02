@@ -4,9 +4,9 @@ The first thing I wanted was a particular sound. Having other people’s working
 
 ## Code in this collection
 
-* [Boyd Timothy’s Flick](https://github.com/joulupukki/Flick/tree/e435cf8c7228b016faeaa31e72cc9dac4fce8592), copyright 2025 and 2026 Boyd Timothy, GPL-3.0-or-later. The [harmonic tremolo](https://github.com/joulupukki/Flick/blob/e435cf8c7228b016faeaa31e72cc9dac4fce8592/src/tremolo_effect.cpp#L95-L175) and [filters](https://github.com/joulupukki/Flick/blob/e435cf8c7228b016faeaa31e72cc9dac4fce8592/src/flick_filters.hpp) are the starting point for the C port, the Flick HT and Trem voices and the harmonic branch in the TONEX models. The PocketFlick delay and reverb ports also draw on Flick.
+* [Boyd Timothy’s Flick](https://github.com/joulupukki/Flick/tree/e435cf8c7228b016faeaa31e72cc9dac4fce8592), copyright 2025 and 2026 Boyd Timothy, GPL-3.0-or-later. The [harmonic tremolo](https://github.com/joulupukki/Flick/blob/e435cf8c7228b016faeaa31e72cc9dac4fce8592/src/tremolo_effect.cpp#L95-L175) and [filters](https://github.com/joulupukki/Flick/blob/e435cf8c7228b016faeaa31e72cc9dac4fce8592/src/flick_filters.hpp) are the starting point for the C port, the Stack HT and Stack Trem voices and the harmonic branch in the TONEX models. The PocketStack delay and reverb ports also draw on Flick.
 * [Valley Audio Soft and Dale Johnson](https://github.com/ValleyAudio/ValleyRackFree) developed Plateau. The Dattorro tank came through Flick’s PlateauNEVersio implementation. See the [licence](notices/Plateau-licence.md) and [additional notices](notices/Plateau-notices.md).
-* [DaisySP](https://github.com/daisyaudio/DaisySP) informed PocketFlick’s fractional delay and smoothing. [MIT and accompanying notices](notices/DaisySP-licence.txt).
+* [DaisySP](https://github.com/daisyaudio/DaisySP) informed PocketStack’s fractional delay and smoothing. [MIT and accompanying notices](notices/DaisySP-licence.txt).
 * The StompLibrary contributors wrote [Harm 42](zoom/harm.h) and [Spring 42](zoom/spring.h). Both remain under the [StompLibrary MIT licence](notices/StompLibrary-MIT.txt).
 * [Faust](https://github.com/grame-cncm/faust) was used to express and compile the per-sample equations in the TONEX tremolos. The graphs, hand-written scheduling code and generated kernels are separate parts of the work.
 
@@ -30,6 +30,6 @@ These are sources for the wider builds. Their firmware, apps and driver trees ar
 
 Rupert Laycock, 27 December 2026. Development and testing with OpenAI Codex. The porting work includes converting signal paths to C, changing sample rates and block sizes, adapting controls, and separating the effects from the hardware. This release adds a desktop renderer, listening comparisons, synthetic tests and standalone Swift examples.
 
-Unless a file carries a different notice, the new code is available under the [GNU General Public License version 3 or later](LICENSE). [The PocketFlick tuner](pocketflick/tuner523.h) is GPL-3.0-only. Use GPL version 3 for the test executable that combines the tuner with the other GPL components. Existing notices and permissive licences remain in force. The code comes without warranty.
+Unless a file carries a different notice, the new code is available under the [GNU General Public License version 3 or later](LICENSE). [The PocketStack tuner](pocketstack/tuner523.h) is GPL-3.0-only. Use GPL version 3 for the test executable that combines the tuner with the other GPL components. Existing notices and permissive licences remain in force. The code comes without warranty.
 
 Unstock is independent of the original Flick pedal, OpenRig and the manufacturers. Device names identify the hardware used or investigated. No endorsement is implied.

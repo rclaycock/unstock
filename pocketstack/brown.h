@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Extracted from the 05.13 core for standalone use.
 #include "clock.h"
-#include "flick_core.h"
+#include "stack_core.h"
 #include "controls.h"
 typedef struct {
     float plate,bass,band,bright,common,dc,low_in,high_in,last;

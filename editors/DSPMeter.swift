@@ -5,7 +5,7 @@ struct EditorScreenValue {
     let screen, parameter: Int
     let name, value: String
 }
-/// The allowance is an admission rule. Each metered Flick package reports only
+/// The allowance is an admission rule. Each metered Stack package reports only
 /// its own callback, averaged over 256 blocks. No extra device requests are made.
 struct DSPMeter {
     static let ticksPerBlock = 134_966.0   // Nominal 372 MHz, 16 frames at 44.1 kHz

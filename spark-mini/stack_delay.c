@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
- * 44.1 kHz adaptations of Flick Echorec, Oil Can and Pitch Delay.
- * The three share one floating point line with the PocketFlick delays.
+ * 44.1 kHz adaptations of Stack Echorec, Oil Can and Pitch Delay.
+ * The three share one floating point line with the PocketStack delays.
  * Age validity replaces clearing 64 KiB while playing.
  */
 #include "mini.h"

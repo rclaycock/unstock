@@ -23,7 +23,7 @@ func testMini() throws {
         precondition(v == 57 && !d.allowed(1.2) && !d.allowed(.nan))
         precondition((try? d.decode([])) == nil)
     }
-    print("MINI  \(total) gate settings and three dial formats")
+    print("Stack Mini  \(total) gate settings and three dial formats")
 }
 func testZoom() {
     let now = Date()
@@ -47,7 +47,7 @@ func testGlobal() {
     precondition(EditorProtocol.validGlobal(words))
     words[12]=101
     precondition(!EditorProtocol.validGlobal(words) && !EditorProtocol.validGlobal([]))
-    print("TONEX  global control ranges and length")
+    print("Stack Editor  global control ranges and length")
 }
 try testMini()
 testZoom()

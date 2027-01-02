@@ -8,7 +8,7 @@
 #if FS!=44100 && FS!=48000
 #error "Build at 44100 or 48000"
 #endif
-#define FLICK_FS FS
+#define STACK_FS FS
 #define CLOCK_RATIO (FS/48000.f)
 #define ECHO_N (FS/2+128)
 #if FS==44100

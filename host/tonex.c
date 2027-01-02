@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-#define FLICK_SIM
+#define STACK_SIM
 #include "../tonex/valve_tables.h"
 #include "../tonex/f6_trem.h"
 #include <stdbool.h>

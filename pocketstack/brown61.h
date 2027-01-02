@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
- * Brown '61. PM44 mono port of Flick Six 60003. One common cathode,
+ * Brown '61. PM44 mono port of Stack 6 60003. One common cathode,
  * two opposing bands, two samples per valve per input frame.
  * The matched analogue RC coefficients use g = 1/(1 + 2*fs*tau).
  */
@@ -103,7 +103,7 @@ static inline float control61(float phase,float depth,float bias,float edge,
         v=x+wave.round*x*(1.f-x*x);
     }
     if(edge<1.f){
-        float s=wave.sine>0.f?flick_sin(p):0.f;
+        float s=wave.sine>0.f?stack_sin(p):0.f;
         if(wave.sine<1.f)s=v+(s-v)*wave.sine;
         grid_pair(s,depth,bias,edge,a,b);
     }
@@ -172,7 +172,7 @@ static void split61(Brown61 *s,float *x,float phase,float step,const float *a,
     s->level=trim;
 }
 
-/* Same level compensation as Flick Six at its unity Level 50.
+/* Same level compensation as Stack 6 at its unity Level 50.
  * All changes follow the knobs, never the input envelope. */
 static inline float brown_calibration(const Controls *p,float depth){
     static const float weights[]={1.2984f,1.3734f,1.4362f,1.4635f,1.4433f};

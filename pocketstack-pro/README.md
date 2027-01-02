@@ -1,4 +1,4 @@
-# PocketFlick Pro for the LEKATO ME-05
+# PocketStack Pro for the LEKATO ME-05
 
 **Offline experiment, version 0.4.** The experimental Play and Bench applications deliberately kept hardware outputs silent. The physical board, routing, power controls and recovery path remain unverified.
 

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
- * Brown 61. Unchanged, rate-independent tables from TONEX Flick 6
+ * Brown 61. Unchanged, rate-independent tables from TONEX Stack 6
  * src/dsp/valve_tables.h (FiveTrem/curves.py) and contour.h (Six/contour.py).
  * Opto data deliberately excluded. Retuned filter poles follow below. */
 static const float br_split_lfo[] = {

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Ordinals and fractional offsets are exact integers. n input frames
-// produce ceil(n*160/147) Flick ticks and n or n+1 returned samples.
+// produce ceil(n*160/147) Stack ticks and n or n+1 returned samples.
 enum { taps=80 };
 typedef struct {float h[2*taps];int pos;} Line;
 static float up[160][taps],down[147][taps];

@@ -10,15 +10,15 @@
 #define M_PI 3.14159265358979323846
 #endif
 #include "../parametric/gain.h"
-#include "../pocketflick-pro/address.h"
-#include "../pocketflick-pro/mixer.h"
-#include "../pocketflick/tuner523.h"
+#include "../pocketstack-pro/address.h"
+#include "../pocketstack-pro/mixer.h"
+#include "../pocketstack/tuner523.h"
 #include "../tonex/half32.h"
-#define FLICK_SIM
+#define STACK_SIM
 #include "../tonex/valve_tables.h"
 #include "../tonex/f6_trem.h"
-#define FLICK_FS 48000
-#include "../core/flick_core.h"
+#define STACK_FS 48000
+#include "../core/stack_core.h"
 
 // A unity stereo loopback in place of the private iOS rig.
 static int ready=1, pre_error, level=100;
@@ -51,7 +51,7 @@ static void check_portable(int rate){
     }
     assert(atomic_load(&blocks)==1000 && !atomic_load(&faults));
     assert(energy/rate>.019 && energy/rate<.021);
-    printf("Portable %d Hz   1000 blocks, RMS %.5f\n",rate,sqrt(energy/rate));
+    printf("Stack Portable %d Hz   1000 blocks, RMS %.5f\n",rate,sqrt(energy/rate));
 }
 static void check_tuner(void){
     const int notes[]={38,40,45,50,55,59,64,69};
@@ -69,7 +69,7 @@ static void check_tuner(void){
         for(unsigned i=360;i<640;i++)feed523(&pitch,signal,i,440);
         assert(pitch.note==0);
     }
-    puts("PocketFlick   24 pitch checks and silence release");
+    puts("PocketStack   24 pitch checks and silence release");
 }
 static void check_pro(void){
     for(unsigned a=0;a<256;a++){
@@ -98,7 +98,7 @@ static void check_pro(void){
         }
     }
     assert(peak<=.89126 && peak>.88);
-    printf("PocketFlick Pro   address map and 500 mixer blocks, peak %.6f\n",peak);
+    printf("PocketStack Pro   address map and 500 mixer blocks, peak %.6f\n",peak);
 }
 static void check_parametric(void){
     Knob k={0};
@@ -129,14 +129,14 @@ static void check_tonex(void){
     F6TremCtl ctl=f6tm_defaults(F6TM_BROWN61);
     assert(f6tm_valid(&ctl));
     ctl.rate=101;assert(!f6tm_valid(&ctl));
-    Flick core={0};
+    Stack core={0};
     for(int i=0;i<48000;i++){
         float t=i/48000.f;
-        float a=flick_sin(t);
+        float a=stack_sin(t);
         assert(fabsf(a-sinf(2*M_PI*t))<.000002f);
-        assert(isfinite(flick_sample(&core,i==0?.5f:0,a)));
+        assert(isfinite(stack_sample(&core,i==0?.5f:0,a)));
     }
-    puts("TONEX and core   half-band DC response, control limits and oscillator");
+    puts("Stack 6 and core   half-band DC response, control limits and oscillator");
 }
 int main(void){
     check_tuner();

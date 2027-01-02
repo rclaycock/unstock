@@ -90,7 +90,7 @@ static const float optical_lfo[] = {
     -1.256331550e-01f,-1.175413819e-01f,-1.094206254e-01f,-1.013520983e-01f,-9.326306610e-02f,-8.518805288e-02f,
     -7.711535587e-02f,-6.903629216e-02f,-6.098775698e-02f,-5.291788675e-02f,-4.486403509e-02f,
 };
-#ifndef FLICK_SIM
+#ifndef STACK_SIM
 __attribute__((section(".dtcm.data.plate"),aligned(32)))
 #endif
 static const float loaded_current[] = {

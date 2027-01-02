@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
- * Flick Tape+ for the MS-50G+. Adapted from TONEX/Flick/colour.inc.
+ * StackTape+ for the MS-50G+. Adapted from the TONEX colour.inc source.
  * The planar bus and dry guitar stay at 44.1 kHz. Two 22.05 kHz float
  * rings keep the full second of repeats without quantising the fades. */
 #define COUNT 9

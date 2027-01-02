@@ -1,4 +1,4 @@
-# Flick Portable for iPhone
+# Stack Portable for iPhone
 
 The idea was to use a Pocket Master as the guitar input and stereo headphone output, with an iPhone in the middle running a larger effects chain.
 

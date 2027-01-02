@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
- * Flick 63, an algorithmic approximation of the '63 reference.
+ * Stack 63, an algorithmic approximation of the '63 reference.
  * Full-rate stereo dry, a mono send and a stereo 11.025 kHz tank.
  * The early path uses 48 first-order allpasses and two propagation
  * times. The late path has its own diffusion and an eight-line FDN.

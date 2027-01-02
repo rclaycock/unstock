@@ -61,7 +61,7 @@ def modulation():
     low, high = energy(90), energy(4000)
     corr = sum(a*b for a,b in zip(low,high))/math.sqrt(sum(a*a for a in low)*sum(b*b for b in high))
     assert corr < -.9, corr
-    print(f"Zoom Flick HT   bass / treble power correlation {corr:.4f}")
+    print(f"Zoom Stack HT   bass / treble power correlation {corr:.4f}")
 
 
 def files(tmp):
@@ -125,6 +125,8 @@ if __name__ == "__main__":
             text = output.read_text()
             assert "<title>Unstock | Listening room</title>" in text
             assert "<header><span>Unstock " in text
+            assert ("Stack Mini" if rate == 44100 else "Stack 6") in text
+            assert ("Stack HT" if rate == 44100 else "Stack harmonic") in text
             assert "__SETS__" not in text and "__RATE__" not in text and "__OPTIONS__" not in text
             assert "/*audio*/{}" not in text and text.count('"wav":') == (7 if rate==44100 else 5)
             assert str(src) not in text and "https://" not in text

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Adapted from the Flick MINI editor. No Bluetooth or device identifiers.
+// Adapted from the Stack Mini editor. No Bluetooth or device identifiers.
 enum MiniError: Error { case invalid, range }
 import Foundation
 

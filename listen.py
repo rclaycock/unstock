@@ -9,14 +9,14 @@ import sys
 import tempfile
 import wave
 
-BINARY = Path(__file__).resolve().parent / "build" / "flick"
+BINARY = Path(__file__).resolve().parent / "build" / "stack"
 FAMILIES = {
     "Zoom": "valve spring63 brown tape verb trem ht spring42 harm42 zoom-trio",
-    "PocketFlick": "pocket-brown pocket-echo pocket-plate",
-    "MINI": "mini-spring mini-drum mini-oil mini-pitch spring-first brown-first",
-    "TONEX": "sine harmonic opto original brown61 black63",
+    "PocketStack": "pocket-brown pocket-echo pocket-plate",
+    "Stack Mini": "mini-spring mini-drum mini-oil mini-pitch spring-first brown-first",
+    "Stack 6": "sine harmonic opto original brown61 black63",
 }
-RATES = {name: 48000 if family == "TONEX" else 44100
+RATES = {name: 48000 if family == "Stack 6" else 44100
          for family, names in FAMILIES.items() for name in names.split()}
 
 

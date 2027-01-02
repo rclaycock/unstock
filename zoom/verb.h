@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
- * Flick Verb. One stereo, cross-fed Dattorro-style tank for three voicings.
+ * Stack Verb. One stereo, cross-fed Dattorro-style tank for three voicings.
  * The dry path and host run at 44100 Hz. Only the diffuse return is at 22050.
  * Timing ratios adapted from Flick's PlateauNEVersio Dattorro tank.
  * Disjoint float rings, in samples:

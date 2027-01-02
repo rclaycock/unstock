@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
- * Unchanged load line, inverse slope and measured oscillator from Flick Six.
+ * Unchanged load line, inverse slope and measured oscillator from Stack 6.
  * No resampling of these curves. Only time constants depend on sample rate. */
 static const float loaded_current[] = {
     4.390503960e-10f,5.083482080e-10f,5.885386400e-10f,6.813852593e-10f,7.888591114e-10f,9.132943291e-10f,

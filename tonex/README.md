@@ -1,6 +1,6 @@
-# Flick 6 on the full-size TONEX Pedal
+# Stack 6 on the full-size TONEX Pedal
 
-The first listening test used [OpenRig v1.5.16](https://github.com/askitcommv-bit/openrig-tonex-one/tree/v1.5.16) to compare six orders of tape, spring and tremolo. The later Flick builds used their own signal path. This work does not add an effect to IK’s factory software.
+The first listening test used [OpenRig v1.5.16](https://github.com/askitcommv-bit/openrig-tonex-one/tree/v1.5.16) to compare six orders of tape, spring and tremolo. The later Stack builds used their own signal path. This work does not add an effect to IK’s factory software.
 
 ## Six voices at 48 kHz
 

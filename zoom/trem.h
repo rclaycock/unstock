@@ -1,12 +1,12 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
- * Flick smooth, harmonic and rounded-square tremolo on the Zoom.
+ * Stack smooth, harmonic and rounded-square tremolo on the Zoom.
  * Preserve the original HT path when Width=0 and L/R=50. */
-#define FLICK_FS 44100
-#include "flick_core.h"
+#define STACK_FS 44100
+#include "stack_core.h"
 #define COUNT 7
 #define HISTORY 0
 #define COOKIE 0x464c5401u
-typedef struct {Header h;Flick channel[2];float phase;} State;
+typedef struct {Header h;Stack channel[2];float phase;} State;
 static int valid(const State *s){return unit(s->phase) && s->phase<1.f;}
 #ifdef __TI_COMPILER_VERSION__
 #pragma FUNC_ALWAYS_INLINE(rounded)
@@ -38,7 +38,7 @@ static void render(State *restrict s,float *history,float *restrict bus,float fa
     for(ch=0;ch<2;ch++){
         float phase=s->phase+(ch?spread:-spread);
         if(phase<0.f)phase+=1.f;
-        float v=flick_sin(phase),w=flick_sin(phase+step);
+        float v=stack_sin(phase),w=stack_sin(phase+step);
         float a=depth*v,dm=(depth*w-a)*.0625f;
         float g=amp(v,p[1],shape),dg=(amp(w,p[1],shape)-g)*.0625f;
         float side=ch?2.f*p[6]:2.f*(1.f-p[6]);
@@ -46,10 +46,10 @@ static void render(State *restrict s,float *history,float *restrict bus,float fa
         /* The C674x can pipeline the filter and mix separately. Keep the
            filter running even on a dry side so mode and L/R changes retain
            their original history. Reuse one 16-frame buffer for both sides. */
-        Flick *channel=&s->channel[ch];
+        Stack *channel=&s->channel[ch];
         float filtered[16];
         for(i=0;i<16;i++){
-            filtered[i]=flick_sample(channel,clean(bus[16*ch+i]),a);
+            filtered[i]=stack_sample(channel,clean(bus[16*ch+i]),a);
             a+=dm;
         }
         if(mix==0.f){

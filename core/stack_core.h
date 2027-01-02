@@ -6,20 +6,20 @@
 typedef struct {
     float lo, prev, hi, raw, hp;
     float l1,l2, s1,s2, b1,b2, t1,t2;
-} Flick;
+} Stack;
 #ifdef __TI_COMPILER_VERSION__
-#pragma FUNC_ALWAYS_INLINE(flick_sample)
-#pragma FUNC_ALWAYS_INLINE(flick_sin)
+#pragma FUNC_ALWAYS_INLINE(stack_sample)
+#pragma FUNC_ALWAYS_INLINE(stack_sin)
 #endif
 /* Fold cycles to [-pi/2,pi/2] for the odd sine series. */
-static inline float flick_sin(float p){
+static inline float stack_sin(float p){
     if(p>=1.f)p-=1.f;
     float x=6.28318530718f*(p<.25f?p:p<.75f?.5f-p:p-1.f);
     float z=x*x;
     return x*(1.f+z*(-.1666666667f+z*(.00833333333f+z*(-.000198412698f+
               z*(.00000275573192f-z*.0000000250521084f)))));
 }
-static inline float flick_sample(Flick *s, float in, float mod){
+static inline float stack_sample(Stack *s, float in, float mod){
     float lo=F_LO1*in+F_LO0*s->lo;
     float hi=F_HI1*(in-s->prev)+F_HI0*s->hi;
     float raw=lo*(1.f+mod)+hi*(1.f-mod);
