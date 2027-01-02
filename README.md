@@ -39,17 +39,21 @@ python3 listen.py brown61 guitar-48000.wav brown.wav
 
 ## The Stack builds
 
-[The build notes](BUILDS.md) follow the first tremolo port through to the stereo rigs, the move back to mono on PocketStack and the iPhone experiments.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/stack-ivory.svg">
+  <img src="brand/stack-ink.svg" width="156" alt="Stack">
+</picture>
+
+[The build notes](BUILDS.md) follow the first tremolo port through to the stereo rigs and the move back to mono on PocketStack. The notes keep the build names used at the time.
 
 | Project | What you can use here | Where the device work got to |
 | --- | --- | --- |
 | [Harmonic tremolo](core/) | Harmonic tremolo and filter generator | Shared C port at 44.1 and 48 kHz |
-| [Stack 6](tonex/) · TONEX Pedal | Six stereo tremolos, Faust graphs, valve curves and output conversion | 60032 installed on a full-size IK129. USB audio tested |
+| [Stack Six](tonex/) · TONEX Pedal | Six stereo tremolos, Faust graphs, valve curves and output conversion | 60032 installed on a full-size IK129. USB audio tested |
 | [Zoom MS-50G+](zoom/) | Nine stereo effects and Valve Echo → Stack 63 → Brown 61 | Saved chain read back on 1.40 |
 | [PocketStack](pocketstack/) · Pocket Master | Brown ’61, delay, plate and a monophonic tuner | 05.22.1 installed. Tuner checked over USB |
 | [Stack Mini](spark-mini/) · Spark MINI G2 | Mono Stack 63, three delays and the effect order comparison | PFM1 played on one MINI G2 |
 | [PocketStack Pro](pocketstack-pro/) · LEKATO ME-05 | Stereo mixer, lookahead limiter and address mapping | Offline experiment only |
-| [Stack Portable](portable/) · iPhone | Streaming sample rate conversion and loopback test | iOS simulator and desktop tests |
 | [Parametric amps](parametric/) | Six-point gain interpolation with synthetic data | Taken from the 60032 model controls |
 | [Stack Editor](editors/) | Swift metering, dial handling and validation | Isolated checks from the Mac and iPhone editors |
 

@@ -16,6 +16,8 @@ FAMILIES = {
     "Stack Mini": "mini-spring mini-drum mini-oil mini-pitch spring-first brown-first",
     "Stack 6": "sine harmonic opto original brown61 black63",
 }
+# Keep the original family keys for callers and rate selection.
+FAMILY_LABELS = {"PocketStack": "PocketStack", "Stack Mini": "Stack Mini", "Stack 6": "Stack Six"}
 RATES = {name: 48000 if family == "Stack 6" else 44100
          for family, names in FAMILIES.items() for name in names.split()}
 
@@ -89,7 +91,7 @@ def render(effect, src, dest, tail=2.0):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter,
-        epilog="\n".join(f"{family} ({RATES[names.split()[0]]} Hz)  {names}"
+        epilog="\n".join(f"{FAMILY_LABELS.get(family, family)} ({RATES[names.split()[0]]} Hz)  {names}"
                          for family, names in FAMILIES.items()))
     parser.add_argument("effect", choices=RATES, metavar="EFFECT")
     parser.add_argument("source", type=Path)

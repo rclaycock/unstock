@@ -125,7 +125,7 @@ if __name__ == "__main__":
             text = output.read_text()
             assert "<title>Unstock | Listening room</title>" in text
             assert "<header><span>Unstock " in text
-            assert ("Stack Mini" if rate == 44100 else "Stack 6") in text
+            assert ("Stack Mini" if rate == 44100 else "Stack Six") in text
             assert ("Stack HT" if rate == 44100 else "Stack harmonic") in text
             assert "__SETS__" not in text and "__RATE__" not in text and "__OPTIONS__" not in text
             assert "/*audio*/{}" not in text and text.count('"wav":') == (7 if rate==44100 else 5)

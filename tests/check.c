@@ -20,39 +20,6 @@
 #define STACK_FS 48000
 #include "../core/stack_core.h"
 
-// A unity stereo loopback in place of the private iOS rig.
-static int ready=1, pre_error, level=100;
-static atomic_uint active, blocks, faults, meters[2], muted;
-static void apply(void){}
-static void audio_mute(int on){(void)on;}
-static int active_index(void){return 0;}
-static int audio_faults(void){return 0;}
-static int audio_pending(void){return 0;}
-static void sim_block(float *x,float *l,float *r){
-    memcpy(l,x,48*sizeof *x);
-    memcpy(r,x,48*sizeof *x);
-}
-#include "../portable/Stream.inc"
-
-static void check_portable(int rate){
-    assert(fp_reset(rate));
-    unsigned samples=0;
-    double energy=0;
-    while(samples<(unsigned)rate){
-        float x[173],l[173],r[173];
-        unsigned n=rate-samples < 173 ? rate-samples : 173;
-        for(unsigned j=0;j<n;j++) x[j]=.2*sin(2*M_PI*1000*(samples+j)/rate);
-        fp_render(x,l,r,n);
-        for(unsigned j=0;j<n;j++){
-            assert(isfinite(l[j]) && l[j]==r[j]);
-            energy+=l[j]*l[j];
-        }
-        samples+=n;
-    }
-    assert(atomic_load(&blocks)==1000 && !atomic_load(&faults));
-    assert(energy/rate>.019 && energy/rate<.021);
-    printf("Stack Portable %d Hz   1000 blocks, RMS %.5f\n",rate,sqrt(energy/rate));
-}
 static void check_tuner(void){
     const int notes[]={38,40,45,50,55,59,64,69};
     for(int offset=-12;offset<=12;offset+=12)for(unsigned j=0;j<8;j++){
@@ -119,7 +86,18 @@ static void check_parametric(void){
         assert(pos>=before && pos-before<.02501f);
     }
     assert(pos==18 && dst.la0_w[0]==12 && dst.la0_w[1869]==6);
-    puts("Parametric   121 fields and bounded gain sweep");
+    for(int i=0;i<1000;i++){
+        float before=pos;
+        slide(&dst,&k,&pos,11);
+        assert(pos<=before && before-pos<.02501f);
+    }
+    assert(pos==11 && dst.la0_w[0]==2 && dst.la0_w[1869]==1);
+    const float anchors[]={11,12,14,15,17,18};
+    for(int i=0;i<6;i++){
+        update_knob(&dst,&k,anchors[i]);
+        assert(dst.la0_w[0]==2*(i+1) && dst.la0_w[1869]==i+1);
+    }
+    puts("Parametric   121 fields, six anchors and bidirectional gain sweep");
 }
 static void check_tonex(void){
     float hist[79]={0},x[48],up2[96];
@@ -136,15 +114,12 @@ static void check_tonex(void){
         assert(fabsf(a-sinf(2*M_PI*t))<.000002f);
         assert(isfinite(stack_sample(&core,i==0?.5f:0,a)));
     }
-    puts("Stack 6 and core   half-band DC response, control limits and oscillator");
+    puts("Stack Six and core   half-band DC response, control limits and oscillator");
 }
 int main(void){
     check_tuner();
     check_pro();
     check_parametric();
     check_tonex();
-    assert(!fp_reset(32000));
-    check_portable(44100);
-    check_portable(48000);
     return 0;
 }

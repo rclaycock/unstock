@@ -1,11 +1,11 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
- * 44.1 kHz adaptations of Stack Echorec, Oil Can and Pitch Delay.
+ * 44.1 kHz adaptations of drum echo, Oil Can and Pitch Delay.
  * The three share one floating point line with the PocketStack delays.
  * Age validity replaces clearing 64 KiB while playing.
  */
 #include "mini.h"
 #define RATIO ((float)FS/96000.f)
-enum { ECHOREC=7,OIL=8,PITCH=9 };
+enum { DRUM_DELAY=7,OIL=8,PITCH=9 };
 typedef struct {
     unsigned index,age,p,q;
     float mix,feed,time,wet,gain,dc,b[4],last[4],heads[4],phase,speed;
@@ -34,7 +34,7 @@ static inline unsigned tick(Echo44 *s){
     if(s->age<32768)s->age++;
     return s->index++&32767u;
 }
-static void echorec(Echo44 *s,__fp16 *mem,float *x,const float *p){
+static void drum_delay(Echo44 *s,__fp16 *mem,float *x,const float *p){
     unsigned mask=(unsigned)p[1]|((unsigned)p[2]<<2);
     unsigned n=0;
     for(unsigned j=0;j<4;j++)n+=(mask>>j)&1;
@@ -121,17 +121,17 @@ int mini_delay_valid(const Controls *p){
     if(p->delay>PITCH)return 0;
     for(unsigned k=0;k<6;k++){
         float lo=0,hi=100;
-        if(p->delay==ECHOREC){if(!k)hi=675;else if(k<3)hi=3;}
+        if(p->delay==DRUM_DELAY){if(!k)hi=675;else if(k<3)hi=3;}
         if(p->delay==OIL&&!k){lo=20;hi=600;}
         if(p->delay==PITCH&&k==1)hi=3;
         if(!(d[k]>=lo&&d[k]<=hi))return 0;
-        if(((p->delay==ECHOREC&&(k==1||k==2))||(p->delay==PITCH&&k==1))&&d[k]!=(int)d[k])return 0;
+        if(((p->delay==DRUM_DELAY&&(k==1||k==2))||(p->delay==PITCH&&k==1))&&d[k]!=(int)d[k])return 0;
     }
     return 1;
 }
 void mini_delay(__fp16 *mem,float *x,const Controls *p,unsigned fresh){
     if(fresh)state=(Echo44){0};
-    if(p->delay==ECHOREC)echorec(&state,mem,x,p->d);
+    if(p->delay==DRUM_DELAY)drum_delay(&state,mem,x,p->d);
     if(p->delay==OIL)oil(&state,mem,x,p->d);
     if(p->delay==PITCH)pitch(&state,mem,x,p->d);
 }

@@ -30,7 +30,6 @@ The 60025 experiments separated alternate control assignments from work on indep
 
 **PocketStack Pro.** The ME-05 experiment took a different route. The [mixer](pocketstack-pro/) places backing audio after guitar processing and shares peak protection across the two inputs. Amp changes were staged so downstream effects could keep their histories. The board assumptions and analogue output still need physical confirmation.
 
-**Stack Portable.** The iPhone experiment moved the larger rig off the pedal. The challenge was getting from a 44.1 kHz USB stream to 48 kHz processing and back without losing samples at callback boundaries. The [streaming test](portable/) replaces the rig with a loopback so the timing can be checked by itself.
 
 ## What can be reproduced here
 

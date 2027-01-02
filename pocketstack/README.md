@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../brand/pocketstack-ivory.svg">
+  <img src="../brand/pocketstack-ink.svg" width="156" alt="PocketStack">
+</picture>
+
 # PocketStack on the Pocket Master
 
 The original F01 test put the Flick algorithm into a 48 kHz tremolo slot. The later PocketStack builds moved to a mono 44.1 kHz path. Both headphone channels receive the same signal.
@@ -11,3 +16,7 @@ Try `pocket-echo`, `pocket-plate` or `pocket-brown` with a 44.1 kHz take. For th
 [tuner523.h](tuner523.h) reads a clean mono input, filters and decimates to 11,025 Hz and spreads a correlation search across callbacks. A sequence discontinuity clears the old reading. The 05.22.1 installation passed 63 settled USB readings across ten test notes, including drop D, and cleared on silence. Digital output muted and returned on exit. A fast telemetry poll timed out once. Coarse timer warnings also occurred outside the tuner. Analogue output was not measured in that session.
 
 The public test generates 24 pitch cases and checks release after silence. The tuner retains GPL-3.0-only.
+
+## Checking an effect before loading it
+
+The newer PocketStack loader checks the whole file against the expected length and checksum for a supported revision. It then checks the header, model, version and payload checksum separately. A valid payload alone cannot establish that the package is for this target. After saving a local copy, reopen it and compare it with the validated original. These checks detect mistakes and corruption. They do not authenticate a publisher.

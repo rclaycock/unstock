@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Dual-band audio path. The host computes the eight-sample grid targets and
+// Split-band audio path. The host computes the eight-sample grid targets and
 // integrates the second output over each interval for shared cathode bias.
 declare name "Brown 61";
 t = library("time.lib");

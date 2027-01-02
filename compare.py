@@ -23,9 +23,9 @@ PAIRS = {
          "Compare the colour on the first pick attack, then let the repeats fade. These use different starting settings."),
     ],
     48000: [
-        ("Stack 6 · Vintage tremolo", "brown61", "black63", "Brown ’61", "Black ’63", "Width 65",
+        ("Stack Six · Vintage tremolo", "brown61", "black63", "Brown ’61", "Black ’63", "Width 65",
          "Compare the opposing bands in Brown with the optical movement in Black."),
-        ("Stack 6 · Harmonic tremolo", "original", "harmonic", "HT Original", "Stack harmonic", "Depth 55",
+        ("Stack Six · Harmonic tremolo", "original", "harmonic", "HT Original", "Stack harmonic", "Depth 55",
          "Try a sustained chord and listen to the middle strings as the bass recedes."),
     ],
 }
