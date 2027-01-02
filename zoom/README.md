@@ -16,6 +16,6 @@ The Zoom port runs 16 frames at a time. Left and right sit in consecutive blocks
 
 Try `zoom-trio` to run Valve Echo into Flick 63 and then Brown 61. The saved delay was 390 ms. Width 50 keeps the original stereo image. Move above 50 for stereo spread on a mono input. The desktop defaults use Width 50 for the echo and 65 for the tremolo.
 
-On firmware 1.40 the saved chain read back with all three effects active. A timing check at echo Width 0, 50 and 100 found no excluded blocks. Across 50 readings the median was 23,139 ticks and the highest sampled total was 23,395 ticks for the three effects. These are meter readings, not a worst-case execution bound. The earlier delay comparison included analogue recordings. The Width update was checked through the host and the pedal controls.
+On firmware 1.40 the saved chain read back with all three effects active. A timing check at echo Width 0, 50 and 100 found no excluded blocks. Across 50 readings the median was 23,139 ticks and the highest sampled total was 23,395 ticks for the three effects. The meter samples averages and can miss individual peaks. The earlier delay comparison included analogue recordings. The Width update was checked through the host and the pedal controls.
 
 The [Swift meter](../editors/DSPMeter.swift) checks a changing activity value so that a frozen number goes stale. Device packages, local effect IDs and backups are intentionally separate.

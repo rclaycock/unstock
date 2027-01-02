@@ -2,7 +2,7 @@
 
 I wanted to hear what would happen if I moved a harmonic tremolo from one side of a spring reverb to the other. That turned into a series of builds for the pedals and amps I use.
 
-My favourite test is to play a chord and stop it dead. Put Brown ’61 before Flick 63 and the last bit of sound rings out through the spring. Swap them over and you can hear the tremolo working on the tail, long after you’ve muted the strings.
+Try playing a chord and stopping it dead. Put Brown ’61 before Flick 63 and the last bit of sound rings out through the spring. Swap them over and you can hear the tremolo working on the tail, long after you’ve muted the strings.
 
 You can try that here with your own guitar recording. The little listening room lets you switch between A, B and the dry take at the same point in the phrase.
 
@@ -36,6 +36,8 @@ python3 listen.py brown61 guitar-48000.wav brown.wav
 ```
 
 ## The projects
+
+[How the builds fit together](BUILDS.md) follows the first port through the stereo rigs, the move back to mono on PocketFlick and the phone experiments.
 
 | Project | What you can use here | Where the device work got to |
 | --- | --- | --- |
