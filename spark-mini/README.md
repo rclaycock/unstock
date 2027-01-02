@@ -1,0 +1,16 @@
+# PocketFlick MINI on Spark MINI G2
+
+On one MINI G2 the PFM1 build ran a clean guitar sound with Space Echo, Flick 63 and Brown ’61 together. Changing the order from the phone changed the way the spring died away. The test used a temporary sound. Saving a Pocket sound and recalling it after a power cycle was tested in emulation only. A successful update on a running unit does not establish cold recovery.
+
+## Try the change of order
+
+```sh
+python3 listen.py brown-first take.wav before.wav
+python3 listen.py spring-first take.wav after.wav
+```
+
+The desktop example folds the input to mono, processes 64 frames per call and duplicates the result to two outputs. It isolates the spring and tremolo from the rest of the rig. [f63.c](f63.c) maps the dials and divides the block into two calls to [the spring](recall_spring.h). The dry path stays at 44.1 kHz while the tank runs at 11.025 kHz. [Brown ’61](../pocketflick/brown61.h) runs at the full rate.
+
+[The three other delay ports](flick_delay.c) are `mini-drum`, `mini-oil` and `mini-pitch`. These use a shared design with a 32,768-sample half-precision history. The age counter stops the new voice reading the old sound before new samples arrive. [mini.h](mini.h) is a reduced desktop interface. The host supplies fixed patches and starts a fresh process for each take.
+
+The device build used the MINI’s own amp section. None of that software, the radio connection or the firmware update path is part of this renderer.

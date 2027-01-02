@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// 60020 updates in single precision. Grouping is audible in the recursive paths.
+keep = ffunction(float f6tm_round(float), "time_ops.h", "");
+blend = ffunction(float f6tm_mix(float,float,float), "time_ops.h", "");
+rc(k,x) = (update ~ _) : !,_
+with {
+   update(m) = v+u,v with { u=keep((x-m)*k); v=keep(m+u); };
+};
+pole(k,x) = step ~ _ with { step(m) = m+k*(x-m); };
