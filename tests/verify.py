@@ -12,7 +12,7 @@ import wave
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from listen import BINARY, RATES, render
-from core import coefficients
+from core import coefficients, signal_plan
 
 
 def run(name, inputs):
@@ -106,7 +106,28 @@ def tables(tmp):
     print("Tables   coefficients, oscillators, valve echo and contour")
 
 
+def signal_layout():
+    code = [22, 0, 1, 0, 4, 1, 2, 29, 2, 1, 0, 5, 99, 3]
+    values = [0, 1, 0, 0]
+    assert signal_plan.validate(1, values, code, 104, 3) == 100
+    bad = [(values, code[:-1], 104, 3), ([math.nan]*4, code, 104, 3),
+           (values, code, 105, 3), (values, code, 103, 3), (values, code, 104, 2)]
+    for index, value in [(0, 34), (1, -1), (2, 4), (4, 5), (5, 0), (6, 3),
+                         (11, 4), (12, 98), (13, True)]:
+        changed = code.copy()
+        changed[index] = value
+        bad.append((values, changed, 104, 3))
+    for initial, nodes, words, out in bad:
+        try:
+            signal_plan.validate(1, initial, nodes, words, out)
+        except ValueError:
+            continue
+        raise AssertionError("Malformed plan accepted")
+    print(f"Signal layout   two nodes and {len(bad)} rejected plans")
+
+
 if __name__ == "__main__":
+    signal_layout()
     impulses()
     modulation()
     with tempfile.TemporaryDirectory() as tmp:

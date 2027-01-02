@@ -20,3 +20,9 @@ The public test generates 24 pitch cases and checks release after silence. The t
 ## Checking an effect before loading it
 
 The newer PocketStack loader checks the whole file against the expected length and checksum for a supported revision. It then checks the header, model, version and payload checksum separately. A valid payload alone cannot establish that the package is for this target. After saving a local copy, reopen it and compare it with the validated original. These checks detect mistakes and corruption. They do not authenticate a publisher.
+
+## Updating a live rig in 05.30.1
+
+Use a stable effect ID and revision to identify a module. A library index can change after removal or reordering. Before removing an item, check saved rigs and live slots, including bypassed slots.
+
+Build edits against the version you read. Keep the draft separate until the device accepts the complete change. If the live version has moved, read the rig again before merging edits. If a reply goes missing, read back the current state before retrying. A lost acknowledgement can follow a successful change.

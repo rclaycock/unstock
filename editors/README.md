@@ -18,3 +18,7 @@ The examples omit the app shells, hardware sessions and signing configuration. [
 Stack applies a control preset as a partial edit. Keep one optional position per dial in the current model. An empty entry retains the current position, including the cabinet selection. Reject mismatched lengths and check every resulting position against its dial before applying any of them.
 
 For example, start with three positions of 3, 6 and 8. A patch that changes only the middle dial to 5 gives 3, 5 and 8. If the middle dial only accepts positions 0 through 4, reject the whole edit. Match the destination model explicitly before mapping controls. A library handle is not a catalogue index.
+
+## Stack Nano Link 0.2
+
+The standalone editor separates dragging a slider from sending a value. It updates the display during the drag and sends one change on release. If the reply times out, read the control again before sending another change. The pedal may already have applied it. After an external footswitch change, refresh the selected effect before reusing its control positions.

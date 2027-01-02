@@ -23,3 +23,9 @@ The device build used the MINI’s own amp section. None of that software, the r
 ## Stack Mini S5 storage checks
 
 The editor chooses a record version according to which controls the sound needs. A legacy sound with the default gate can still use the original record. A custom gate needs the second format. S5 program settings need the third. To test a change, round-trip the same synthetic sound through the record, local file and library, then compare the decoded controls. Reject truncated records, damaged checksums and missing program data before replacing a saved sound.
+
+## When short replies work but full reads fail
+
+On one MINI G2, the Mac received all 32 short status replies on S5 but only 17 of 32 complete preset replies. The missing data was at the end of long messages. A status check alone would have missed the problem.
+
+With the same Mac editor and revised pacing in S5B, all 32 long replies in the repeat batches had the expected length and frame count. A separate session stopped on an unexpected first header and was outside those batches. Median time for successful long reads rose from 493 to 555.5 ms. This test measured complete messages, not radio range.

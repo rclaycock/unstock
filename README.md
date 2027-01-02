@@ -49,10 +49,10 @@ python3 listen.py brown61 guitar-48000.wav brown.wav
 | Project | What you can use here | Where the device work got to |
 | --- | --- | --- |
 | [Harmonic tremolo](core/) | Harmonic tremolo and filter generator | Shared C port at 44.1 and 48 kHz |
-| [Stack Six](stack-six/) · TONEX Pedal | Six stereo tremolos, Faust graphs, valve curves and output conversion | 60032 installed on a full-size IK129. USB audio tested |
+| [Stack Six](stack-six/) · TONEX Pedal | Six stereo tremolos, Faust graphs, valve curves and output conversion | 60037 installed on a full-size IK129. [Browsing notes](stack-six/) |
 | [Zoom MS-50G+](zoom/) | Nine stereo effects and Valve Echo → Stack 63 → Brown 61 | Saved chain read back on 1.40 |
-| [PocketStack](pocketstack/) · Pocket Master | Brown ’61, delay, plate and a monophonic tuner | 05.22.1 installed. Tuner checked over USB |
-| [Stack Mini](stack-mini/) · Spark MINI G2 | Mono Stack 63, three delays and the effect order comparison | PFM1 played on one MINI G2 |
+| [PocketStack](pocketstack/) · Pocket Master | Brown ’61, delay, plate and a monophonic tuner | 05.30.1 installed. [Library checks](pocketstack/) |
+| [Stack Mini](stack-mini/) · Spark MINI G2 | Mono Stack 63, three delays and the effect order comparison | S5B tested on one MINI G2. [Bluetooth results](stack-mini/) |
 | [PocketStack Pro](pocketstack-pro/) · LEKATO ME-05 | Stereo mixer, lookahead limiter and address mapping | Offline experiment only |
 | [Parametric amps](parametric/) | Six-point gain interpolation with synthetic data | Taken from the 60032 model controls |
 | [Stack Editor](editors/) | Swift metering, dial handling and validation | Isolated checks from the Mac and iPhone editors |

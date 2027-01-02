@@ -35,3 +35,9 @@ The [OpenRig board notes](https://github.com/askitcommv-bit/openrig-tonex-one/bl
 A hard gate after a reverb can chatter as a sustained note passes back and forth across the threshold. In the newer experiment, the detector listens to the input independently of the level feeding the reverb. An attack opens the gate. A lower threshold can keep it open as the note decays. Changing sensitivity then changes how hard you need to pick without driving the reverb harder.
 
 For a timed release, stop sending new signal to the tank when the gate closes and fade the existing wet output. Try a loud synthetic pulse followed by a quiet one during the fade. The second pulse should pass through the dry path without starting a new wash. Compare that with a hard cut. The desktop host in this repository does not include this experimental reverb.
+
+## Browsing in 60037
+
+At Home, turn PARAMETER left for saved rigs or right for amps. Changing lists leaves the current sound alone. Turn PRESET to select an entry. Both lists skip empty slots and wrap at the ends. Recalling a rig replaces unsaved edits. With no saved rigs the pedal starts in the amp list.
+
+The desktop example still targets the earlier processing core. The [signal plan example](../core/signal_plan.py) shows how the newer builder checks memory allocation before compiling a design.

@@ -29,3 +29,9 @@ For the band test we send two separate tones at the same starting phase and comp
 [listen.py](listen.py) outputs stereo 16-bit PCM, preserves the input rate and pads the end for decay. It trims the whole file if the peak exceeds 0.98 and prints the gain used. [compare.py](compare.py) builds a standalone page from the [listening room template](host/player.html.in). It keeps the takes aligned, switches via a short crossfade and compensates for render trims. Matching uses RMS over six seconds including any silence. Record a short phrase with a clear stop.
 
 Changes to default controls belong in [the host](host/). A useful issue includes the render name, OS, compiler, sample rate, an input anyone can generate, what you expected and what happened. Please keep backups, device identifiers and third-party audio out of issues and pull requests.
+
+[Signal plan checks](core/signal_plan.py) run with `make test`. The synthetic example combines fixed and variable state allocations. Negative cases cover malformed instructions, invalid indices, overlapping state, unused memory, non-finite values and an incorrect output slot.
+
+## Comparing two effect implementations
+
+For a two-stage drive, check each stage on its own before comparing the pair. Use the same synthetic input, sample rate and dial positions on both renderers. Run a single tone at two levels, then a pair of tones together. A quiet test can pass while the louder input exposes a difference in clipping. Reset the effect between takes and compare the tails as well as the peaks. An effect that agrees in isolation can still behave differently when the first stage drives the second.
